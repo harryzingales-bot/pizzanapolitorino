@@ -42,7 +42,7 @@ const EN = {
   "La Toscanella è da 10! Al telefono ho chiesto di togliere la carne e di tagliarla a spicchi: gentilissimi, e parlano anche inglese.": "The Toscanella is 10/10! I called to ask them to leave out the meat and slice it: so kind about it, and they speak English too.",
   "Trovata per caso durante un viaggio in moto: una vera pizza che profuma d'Italia, e a meno di 10 euro.": "Found by chance on a motorcycle road trip: a proper pizza that smells of Italy, for under 10 euros.",
   "Non potete immaginare il profumo di questa pizza con il fior di latte. Dovete provarla.": "You can't imagine the aroma of this pizza with fior di latte. You definitely have to try it.",
-  "Cliente Google · tradotta da Google": "Google review", "Cliente Google": "Google review", "Recensioni da": "Reviews from", ", aggiornate automaticamente · ultimo aggiornamento": ", updated automatically · last update",
+  "Cliente Google · tradotta da Google": "Google review", "Cliente Google": "Google review", "Recensioni da": "Reviews from", ", aggiornate periodicamente · ultimo aggiornamento": ", updated regularly · last update",
   // consegna
   "Consegna a domicilio": "Home delivery", "Consegniamo noi, da 2 €": "We deliver, from €2",
   "Portiamo le pizze a casa tua fino al centro di Torino. Il costo dipende dalla distanza dal locale: scrivi il tuo indirizzo o scegli il quartiere.": "We bring pizzas to your door as far as Turin city centre. The price depends on the distance from us: type your address or pick your neighbourhood.",
@@ -78,6 +78,7 @@ const EN = {
   "Ti confermiamo il costo della consegna su WhatsApp.": "We'll confirm the delivery price on WhatsApp.", "Sei fuori dalle nostre zone: scrivici, vediamo insieme.": "You're outside our zones: message us and we'll sort it out.",
   "Aggiungi almeno una pizza": "Add at least one pizza", "Scrivi l'indirizzo per la consegna": "Type your delivery address", "Scegli la zona di consegna": "Choose the delivery zone",
   "Scegli almeno un ingrediente": "Pick at least one topping", "Pizza composta aggiunta": "Custom pizza added",
+  "Ti è piaciuta la nostra pizza?": "Enjoyed our pizza?", "Lasciaci una recensione su Google: ci vuole un minuto e ci aiuti tantissimo.": "Leave us a Google review: it takes a minute and helps us a lot.", "Lascia una recensione": "Leave a review",
   // componi, pagamento, giorni WhatsApp
   "Scegli la base e aggiungi gli ingredienti che vuoi: il prezzo si aggiorna da solo.": "Pick a base and add the toppings you like: the price updates automatically.",
   "Scegli la base": "Pick your base", "Aggiungi gli ingredienti": "Add toppings", "Margherita": "Margherita", "Rossa": "Red", "Bianca": "White",

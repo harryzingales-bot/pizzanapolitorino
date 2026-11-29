@@ -196,6 +196,9 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .rev{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:24px;font-size:15px;color:#D9D5CC}
 .rev small{display:block;margin-top:14px;color:var(--mute);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .rev-note{margin-top:14px;font-size:13px;color:var(--mute)}
+.rev-cta{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--sign-d);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.rev-cta>div{display:grid;gap:2px;min-width:0;flex:1 1 260px}.rev-cta b{font-family:var(--head);font-size:21px}.rev-cta>div span{color:var(--mute);font-size:15px}
+.rev-cta .btn{flex:none}.rev-cta .stars{color:var(--yel);letter-spacing:1px}
 
 /* ordina */
 .order{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:40px}
@@ -561,7 +564,11 @@ body{background:var(--sign)}
       <div class="score" data-reveal><b><span data-voto>4,9</span></b><div><div class="slices" data-slices></div><small style="color:var(--mute)"><span data-totale>278</span> recensioni su Google</small></div></div>
     </div>
     <div class="reviews" data-reviews></div>
-    <p class="rev-note">Recensioni da <a data-reviews-link href="#" target="_blank" rel="noopener">Google</a>, aggiornate automaticamente · ultimo aggiornamento <span data-aggiornato></span></p>
+    <div class="rev-cta" data-reveal>
+      <div><b>Ti è piaciuta la nostra pizza?</b><span>Lasciaci una recensione su Google: ci vuole un minuto e ci aiuti tantissimo.</span></div>
+      <a class="btn btn-main" href="https://search.google.com/local/writereview?placeid=ChIJ9yak4kdtiEcRpXrp-svs3GU" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Lascia una recensione</span></a>
+    </div>
+    <p class="rev-note">Recensioni da <a data-reviews-link href="#" target="_blank" rel="noopener">Google</a>, aggiornate periodicamente · ultimo aggiornamento <span data-aggiornato></span></p>
   </div>
 </section>
 
