@@ -924,5 +924,25 @@ $$("[data-split]").forEach(el => { splitWords(el); el.setAttribute("data-reveal"
 setupReveal(); setupNav();
 loadReviews().then(d => { if (d !== REVIEWS_RISERVA) { renderReviews(d); $$("[data-reviews] [data-reveal]").forEach(e => e.classList.add("in")); } });
 </script>
+<style>
+  #recensioni { scroll-margin-top: 80px; }
+  .pulsa { animation: pulsa 1s ease-in-out 3; }
+  @keyframes pulsa { 50% { transform: scale(1.08); } }
+</style>
+<script>
+if (new URLSearchParams(location.search).has("recensione")) {
+  window.addEventListener("load", () => {
+    const sez = document.getElementById("recensioni");
+    if (!sez) return;
+    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => {
+      sez.scrollIntoView({ behavior: lento ? "auto" : "smooth" });
+      const btn = sez.querySelector('a[href*="writereview"], a[href*="g.page"]');
+      if (btn) setTimeout(() => btn.classList.add("pulsa"), 900);
+      history.replaceState(null, "", "/");
+    }, 700);
+  });
+}
+</script>
 </body>
 </html>
