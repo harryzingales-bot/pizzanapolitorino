@@ -8,7 +8,7 @@ const INFO = {
   waGiorni: [1, 2, 3, 4], // WhatsApp solo dal lunedì al giovedì; venerdì, sabato e domenica solo per telefono
   maps: "https://www.google.com/maps/search/?api=1&query=Pizza+Napoli+Via+Frejus+127%2FA+Torino&query_place_id=ChIJ9yak4kdtiEcRpXrp-svs3GU",
   instagram: "https://www.instagram.com/pizzanapoli_via_frejus_127a/", igNome: "@pizzanapoli_via_frejus_127a",
-  ragioneSociale: "Pizza Napoli", piva: "13004170018",      // DA INSERIRE: compaiono nel footer
+  ragioneSociale: "Pizza Napoli di Aichour Badr", piva: "13004170018", email: "badr.aichour@hotmail.com", // compaiono nel footer
   voto: "4,9", nRecensioni: 278,
   chiuso: [],                        // giorni di chiusura settimanale (0 = domenica): nessuno
   ferie: [],                         // chiusure straordinarie, es. ["2026-12-25"]
@@ -333,11 +333,11 @@ const ICON = {
 const LOGO = (col = "currentColor") => `<svg class="logo-svg" viewBox="0 0 220 74" aria-label="Pizza Napoli" role="img"><g fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="v-line" d="M8 40c10-14 30-30 52-30 10 0 16 6 26 6s18-6 30-6c18 0 30 10 44 22"/><path class="v-line" d="M30 38c10-6 28-8 50-6 24 2 50 4 76 0"/><ellipse cx="22" cy="40" rx="9" ry="6"/><path d="M58 32c4-8 12-8 14 0-4 6-10 6-14 0z" fill="${col}"/></g><text x="110" y="68" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="25" font-weight="600" letter-spacing="1.5" fill="${col}">PIZZA NAPOLI</text></svg>`;
 
 /* ---------- recensioni Google che si aggiornano da sole ----------
-   Il file reviews.json viene riscritto ogni notte da GitHub (scripts/aggiorna-recensioni.mjs).
+   Il file reviews.json viene aggiornato a mano da Enrico (recensioni vere copiate dalla scheda Google).
    Se il file manca o non si legge, il sito usa questi dati di riserva. */
 const REVIEWS_RISERVA = {
-  aggiornato: "2026-11-19", voto: 4.9, totale: 278, link: INFO.maps,
-  recensioni: REVIEWS.map(t => ({ autore: "Cliente Google", stelle: 5, testo: t, tradotta: true, quando: "" }))
+  aggiornato: "2026-11-30", voto: 4.9, totale: 278, link: INFO.maps,
+  recensioni: [{"autore": "Karim R.", "stelle": 5, "quando": "ottobre 2026", "tradotta": false, "testo": "The pizza was incredibly delicious, the dough was soft and crunchy at the same time, the ingredients were of high quality and the staff were amazing and so gentle. If you are looking for a genuine and delicious napolitain pizza I highly recommend it, this one of the best pizzerias in Torino."}, {"autore": "Monica B.", "stelle": 5, "quando": "ottobre 2026", "tradotta": false, "testo": "Siamo clienti affezionati… pizza squisita, ingredienti abbondanti e servizio efficiente. La mia preferita senza dubbio Margherita con burrata fresca, salsiccia e cipolla caramellata creata apposta per me! 5 stelle super meritate 👏🏻"}, {"autore": "Gaia", "stelle": 5, "quando": "luglio 2026", "tradotta": false, "testo": "Pizza veramente buonissima anche per chi è di gusti difficili e ama solo la pizza napoletana ❤️ I ragazzi sono gentilissimi e sicuramente torneremo nonostante la lontananza dalla nostra zona!"}, {"autore": "Solmaz V.", "stelle": 5, "quando": "aprile 2026", "tradotta": false, "testo": "Se cercate la vera pizza napoletana a Torino, questo è il posto giusto. L'impasto è incredibile: leggerissimo, soffice e con il cornicione perfettamente croccante. Si digerisce benissimo! Gli ingredienti sono freschissimi e di altissima qualità, si sente la genuinità in ogni morso. Il tocco magico lo dà sicuramente il forno a legna, che conferisce alla pizza quel sapore unico e affumicato che solo la tradizione sa regalare. Rapporto qualità-prezzo eccellente. Senza dubbio la migliore pizza della città. Consigliatissimo!"}]
 };
 let REVIEW_DATA = REVIEWS_RISERVA;
 async function loadReviews() {

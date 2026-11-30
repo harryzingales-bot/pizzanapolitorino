@@ -319,6 +319,10 @@ body{background:var(--sign)}
 .score b{font-family:"Chewy",cursive;font-weight:400}
 .rev{color:#E9ECFB}
 .rev p{margin:2px 0 0}
+.rev-t{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open .rev-t{display:block;-webkit-line-clamp:unset}
+.rev-more{margin-top:8px;color:var(--yel);font-weight:700;font-size:14px;padding:0;background:none}
+.rev{align-self:start}
 .drawer{background:var(--sign)} .dr-f{background:var(--bg3)}
 .mbar{background:var(--sign-d)!important}
 .mbar button{background:#fff!important;color:var(--sign)!important}
@@ -553,7 +557,7 @@ body{background:var(--sign)}
       <p>Il numero accanto a ogni pizza indica gli allergeni principali. Per allergie o intolleranze <b>contattaci prima di ordinare</b>: <a href="tel:+393456811577">345 681 1577</a> · <a data-wa href="#">WhatsApp</a>.</p>
       <ol class="al-legend" data-al-legend></ol>
     </div>
-    <p class="menu-note">Prezzi IVA inclusa.</p>
+    <p class="menu-note">Prezzi IVA inclusa. Foto a scopo illustrativo.</p>
   </div>
 </section>
 
@@ -686,7 +690,7 @@ const LOGO_VERO = (cls = "") => `<svg class="logo-svg ${cls}" viewBox="0 0 469 2
 $$("[data-logo]").forEach(e => e.innerHTML = LOGO_VERO());
 $("[data-hero-logo]").insertAdjacentHTML("beforeend", LOGO_VERO("big"));
 $$("[data-ig]").forEach(a => a.href = INFO.instagram); $$("[data-ig-nome]").forEach(e => e.textContent = INFO.igNome);
-$("[data-legal]").textContent = `${INFO.ragioneSociale || "[Ragione sociale]"} · P.IVA ${INFO.piva || "[da inserire]"}`;
+$("[data-legal]").innerHTML = `${esc(INFO.ragioneSociale)} · Via Frejus 127/A, 10139 Torino · P.IVA ${esc(INFO.piva)} · <a href="mailto:${INFO.email}">${INFO.email}</a> · <a href="privacy.html">Privacy</a>`;
 /* ---------- disegni a gesso come sull'insegna ---------- */
 const DOODLES = {
   fetta: '<path pathLength="1" d="M6 12Q32 0 58 12L32 62Z"/><path pathLength="1" d="M9 17Q32 6 55 17"/><circle pathLength="1" cx="26" cy="24" r="5"/><circle pathLength="1" cx="38" cy="30" r="4"/><circle pathLength="1" cx="31" cy="42" r="3.5"/><path pathLength="1" d="M20 32c3-3 7-3 8 1"/>',
@@ -916,33 +920,21 @@ zq.onchange = () => {
 // recensioni
 const slice = `<svg class="slice" viewBox="0 0 24 24"><path d="M12 22L3 5a14 14 0 0 1 18 0z" fill="#F4C431" stroke="#B88F12" stroke-width="1.4"/><path d="M3 5a14 14 0 0 1 18 0l-1.4 2.6a11 11 0 0 0-15.2 0z" fill="#E7A94F"/><circle cx="11" cy="11" r="1.8" fill="#E0412E"/><circle cx="14" cy="15" r="1.4" fill="#E0412E"/></svg>`;
 $("[data-slices]").innerHTML = slice.repeat(5);
-const renderReviews = d => { $("[data-reviews]").innerHTML = d.recensioni.slice(0, 4).map((r, i) => `<div class="rev" data-reveal data-d="${i % 4}"><div class="slices" style="margin-bottom:10px">${slice.repeat(Math.round(r.stelle || 5))}</div><p>${esc(corta(r.testo))}</p><small>${esc(r.autore)}${r.quando ? " · " + esc(r.quando) : ""}${r.tradotta ? " · tradotta da Google" : ""}</small></div>`).join(""); bindReviewStats(d); };
-renderReviews(REVIEW_DATA);
+const renderReviews = d => { $("[data-reviews]").innerHTML = d.recensioni.slice(0, 4).map((r, i) => `<div class="rev" data-reveal data-d="${i % 4}"><div class="slices" style="margin-bottom:10px">${slice.repeat(Math.round(r.stelle || 5))}</div><p class="rev-t">${esc(r.testo)}</p><button type="button" class="rev-more" hidden>Continua a leggere</button><small>${esc(r.autore)}${r.quando ? " · " + esc(r.quando) : ""}${r.tradotta ? " · tradotta da Google" : ""}</small></div>`).join(""); bindReviewStats(d); };
+function setupMore() {
+  $$("[data-reviews] .rev").forEach(c => {
+    const t = c.querySelector(".rev-t"), b = c.querySelector(".rev-more");
+    if (!t || !b) return;
+    b.hidden = t.scrollHeight <= t.clientHeight + 2 && !c.classList.contains("open");
+    b.onclick = () => { const o = c.classList.toggle("open"); b.textContent = o ? "Mostra meno" : "Continua a leggere"; };
+  });
+}
+renderReviews(REVIEW_DATA); requestAnimationFrame(setupMore); addEventListener("resize", setupMore);
 
 setupPhotos(); setupStatus(); applyLang();
 $$("[data-split]").forEach(el => { splitWords(el); el.setAttribute("data-reveal", ""); });
 setupReveal(); setupNav();
-loadReviews().then(d => { if (d !== REVIEWS_RISERVA) { renderReviews(d); $$("[data-reviews] [data-reveal]").forEach(e => e.classList.add("in")); } });
-</script>
-<style>
-  #recensioni { scroll-margin-top: 80px; }
-  .pulsa { animation: pulsa 1s ease-in-out 3; }
-  @keyframes pulsa { 50% { transform: scale(1.08); } }
-</style>
-<script>
-if (new URLSearchParams(location.search).has("recensione")) {
-  window.addEventListener("load", () => {
-    const sez = document.getElementById("recensioni");
-    if (!sez) return;
-    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(() => {
-      sez.scrollIntoView({ behavior: lento ? "auto" : "smooth" });
-      const btn = sez.querySelector('a[href*="writereview"], a[href*="g.page"]');
-      if (btn) setTimeout(() => btn.classList.add("pulsa"), 900);
-      history.replaceState(null, "", "/");
-    }, 700);
-  });
-}
+loadReviews().then(d => { if (d !== REVIEWS_RISERVA) { renderReviews(d); setupMore(); $$("[data-reviews] [data-reveal]").forEach(e => e.classList.add("in")); } });
 </script>
 </body>
 </html>

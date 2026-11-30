@@ -1,36 +1,36 @@
 {
-  "aggiornato": "2026-11-19",
+  "aggiornato": "2026-11-30",
   "voto": 4.9,
   "totale": 278,
   "link": "https://www.google.com/maps/search/?api=1&query=Pizza+Napoli+Via+Frejus+127%2FA+Torino&query_place_id=ChIJ9yak4kdtiEcRpXrp-svs3GU",
   "recensioni": [
     {
-      "autore": "Cliente Google",
+      "autore": "Karim R.",
       "stelle": 5,
-      "testo": "Impasto morbido e croccante allo stesso tempo, ingredienti di qualità e personale gentilissimo. Una delle migliori pizzerie di Torino.",
-      "tradotta": true,
-      "quando": ""
+      "quando": "ottobre 2026",
+      "tradotta": false,
+      "testo": "The pizza was incredibly delicious, the dough was soft and crunchy at the same time, the ingredients were of high quality and the staff were amazing and so gentle. If you are looking for a genuine and delicious napolitain pizza I highly recommend it, this one of the best pizzerias in Torino."
     },
     {
-      "autore": "Cliente Google",
+      "autore": "Monica B.",
       "stelle": 5,
-      "testo": "La Toscanella è da 10! Al telefono ho chiesto di togliere la carne e di tagliarla a spicchi: gentilissimi, e parlano anche inglese.",
-      "tradotta": true,
-      "quando": ""
+      "quando": "ottobre 2026",
+      "tradotta": false,
+      "testo": "Siamo clienti affezionati… pizza squisita, ingredienti abbondanti e servizio efficiente. La mia preferita senza dubbio Margherita con burrata fresca, salsiccia e cipolla caramellata creata apposta per me! 5 stelle super meritate 👏🏻"
     },
     {
-      "autore": "Cliente Google",
+      "autore": "Gaia",
       "stelle": 5,
-      "testo": "Trovata per caso durante un viaggio in moto: una vera pizza che profuma d'Italia, e a meno di 10 euro.",
-      "tradotta": true,
-      "quando": ""
+      "quando": "luglio 2026",
+      "tradotta": false,
+      "testo": "Pizza veramente buonissima anche per chi è di gusti difficili e ama solo la pizza napoletana ❤️ I ragazzi sono gentilissimi e sicuramente torneremo nonostante la lontananza dalla nostra zona!"
     },
     {
-      "autore": "Cliente Google",
+      "autore": "Solmaz V.",
       "stelle": 5,
-      "testo": "Non potete immaginare il profumo di questa pizza con il fior di latte. Dovete provarla.",
-      "tradotta": true,
-      "quando": ""
+      "quando": "aprile 2026",
+      "tradotta": false,
+      "testo": "Se cercate la vera pizza napoletana a Torino, questo è il posto giusto. L'impasto è incredibile: leggerissimo, soffice e con il cornicione perfettamente croccante. Si digerisce benissimo! Gli ingredienti sono freschissimi e di altissima qualità, si sente la genuinità in ogni morso. Il tocco magico lo dà sicuramente il forno a legna, che conferisce alla pizza quel sapore unico e affumicato che solo la tradizione sa regalare. Rapporto qualità-prezzo eccellente. Senza dubbio la migliore pizza della città. Consigliatissimo!"
     }
   ]
 }
