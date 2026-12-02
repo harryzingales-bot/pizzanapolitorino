@@ -13,6 +13,7 @@ const INFO = {
   chiuso: [],                        // giorni di chiusura settimanale (0 = domenica): nessuno
   ferie: [],                         // chiusure straordinarie, es. ["2026-12-25"]
   // orari per giorno: tutte le sere 18–23, venerdì, sabato e domenica fino alle 23:30
+  fineConsegne: 22 * 60, // consegne fino alle 22:00; il ritiro segue gli orari del locale
   orari: d => [18 * 60, [5, 6, 0].includes(d) ? 23 * 60 + 30 : 23 * 60],
   consegnaDiretta: true,
   // consegna: il locale e le fasce di prezzo per distanza (DA CONFERMARE con Badr)
@@ -59,11 +60,11 @@ const MENU = [
   ]},
   { id: "novita", n: "Novità", sub: "Le ultime nate", items: [
     { id: "lory", n: "Lory", p: 12, d: "fiordilatte, provola affumicata, pomodorini confit, pancetta coppata (fuori cottura), stracciatella, pesto di basilico, olio EVO", img: "pizza-lory", t: { base: "w", cheese: 5, top: [["provola", 5], ["pomodorino", 7], ["pancetta", 7], ["straccia", 5], ["pesto", 6]] } },
-    { id: "romana", n: "La Romana", p: 12, d: "fiordilatte, provola affumicata, gorgonzola DOP (fuori cottura), guanciale amatriciana, cipolla caramellata, bocconcini di bufala, basilico, olio EVO", img: "pizza-romana", t: { base: "w", cheese: 5, top: [["guanciale", 9], ["cipolla", 6], ["blu", 6], ["bufala", 5], ["basil", 3]] } },
+    { id: "romana", n: "La Romana", p: 12, d: "fiordilatte, provola affumicata, gorgonzola DOP, guanciale amatriciana (fuori cottura), cipolla caramellata, bocconcini di bufala, basilico, olio EVO", img: "pizza-romana", t: { base: "w", cheese: 5, top: [["guanciale", 9], ["cipolla", 6], ["blu", 6], ["bufala", 5], ["basil", 3]] } },
     { id: "zuccotta", n: "Zuccotta Special", p: 12, d: "crema di zucca, fiordilatte, provola affumicata, salsiccia, stracciatella (fuori forno), tarallo sbriciolato", img: "pizza-zuccotta", t: { base: "w", cheese: 5, burrata: 1, top: [["salsiccia", 10], ["basil", 4]] } },
-    { id: "sorrentina", n: "Sorrentina", p: 12, d: "salsa di pomodoro, fiordilatte, provola affumicata, rucola, stracciatella, scaglie di grana", img: "pizza-sorrentina", t: { base: "r", cheese: 4, top: [["provola", 5], ["straccia", 5]] } },
-    { id: "casertana", n: "Casertana", p: 12, d: "crema di parmigiano reggiano, fiordilatte, provola affumicata, salsiccia, prezzemolo, paprika affumicata", img: "pizza-casertana", t: { base: "w", cheese: 5, top: [["provola", 5], ["salsiccia", 12]] } },
-    { id: "ischitana", n: "Ischitana", p: 10, d: "salsa di pomodoro, fiordilatte, provola affumicata, pomodorini rossi conditi, filetti di tonno (fuori cottura), cipolla caramellata, ciliegina di bufala", t: { base: "r", cheese: 5, top: [["provola", 4], ["pomodorino", 8], ["tonno", 8], ["cipolla", 6], ["bufala", 4]] } }
+    { id: "sorrentina", n: "Sorrentina", p: 12, d: "salsa di pomodoro, fiordilatte, provola affumicata, crudo di Parma, rucola, stracciatella, scaglie di grana", img: "pizza-sorrentina", t: { base: "r", cheese: 4, top: [["provola", 5], ["straccia", 5]] } },
+    { id: "casertana", n: "Casertana", p: 12, d: "crema di parmigiano reggiano, fiordilatte, provola affumicata, patate al forno, salsiccia, prezzemolo, paprika affumicata", img: "pizza-casertana", t: { base: "w", cheese: 5, top: [["provola", 5], ["salsiccia", 12]] } },
+    { id: "ischitana", n: "Ischitana", p: 10, img: "pizza-ischitana", d: "salsa di pomodoro, fiordilatte, provola affumicata, pomodorini confit, filetti di tonno (fuori cottura), cipolla caramellata, ciliegina di bufala", t: { base: "r", cheese: 5, top: [["provola", 4], ["pomodorino", 8], ["tonno", 8], ["cipolla", 6], ["bufala", 4]] } }
   ]},
   // prezzi dal volantino: birre 4 €, bibite 3 € (DA CONFERMARE con Badr per ogni bevanda; acqua da definire)
   { id: "birre", n: "Birre", sub: "Tutte a 4 €, anche da 66 cl", items: [
@@ -113,7 +114,7 @@ const waOggi = (d = new Date()) => INFO.waGiorni.includes(d.getDay());
 // Le 3 pizze speciali a rotazione: cambiare solo id e frase
 const SPECIALI = [
   { id: "lory", tag: "La più nuova", frase: "Nata quasi per caso al banco: pancetta coppata messa a crudo appena sfornata, stracciatella e pesto di basilico." },
-  { id: "romana", tag: "Omaggio a Roma", frase: "Guanciale all'amatriciana e gorgonzola DOP a crudo: Napoli che strizza l'occhio a Roma." },
+  { id: "romana", tag: "Omaggio a Roma", frase: "Gorgonzola DOP e guanciale all'amatriciana aggiunto fuori cottura: Napoli che strizza l'occhio a Roma." },
   { id: "zuccotta", tag: "Di stagione", frase: "Crema di zucca, provola affumicata e salsiccia; stracciatella fuori forno e tarallo sbriciolato." }
 ];
 
@@ -154,13 +155,13 @@ function openStatus(now = new Date()) {
   return { open: false, short: "Chiuso", long: "Chiuso" };
 }
 // orari di ritiro o consegna: oggi (da adesso + 30 min) oppure il prossimo giorno di apertura; ultimo orario 15 min prima della chiusura
-function pickupSlots(step = 15, lead = 30) {
+function pickupSlots(step = 15, lead = 30, consegna = false) {
   const now = new Date();
   for (let k = 0; k < 15; k++) {
     const d = new Date(now); d.setDate(now.getDate() + k);
     if (chiusoIl(d)) continue;
     const min = k === 0 ? now.getHours() * 60 + now.getMinutes() + lead : 0;
-    const [a, b] = INFO.orari(d.getDay()), out = [];
+    const [a, b0] = INFO.orari(d.getDay()), out = [], b = consegna ? Math.min(b0, INFO.fineConsegne + 15) : b0;
     for (let t = a + 15; t <= b - 15; t += step) if (t >= min) out.push(hhmm(t));
     if (out.length) return { giorno: k === 0 ? "oggi" : k === 1 ? "domani" : GIORNI[d.getDay()], slots: out };
   }

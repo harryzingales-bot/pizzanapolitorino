@@ -623,7 +623,7 @@ body{background:var(--sign)}
       <h2 class="split" data-split>Via Frejus <em>127/A</em></h2>
       <div class="info" data-reveal>
         <div><span data-ico="pin"></span><span><b>Via Frejus 127/A</b><span>10139 Torino (Borgo San Paolo)</span></span></div>
-        <div><span data-ico="clock"></span><span><b>Tutte le sere dalle 18:00</b><span>Fino alle 23:00 · venerdì, sabato e domenica fino alle 23:30</span></span></div>
+        <div><span data-ico="clock"></span><span><b>Tutte le sere dalle 18:00</b><span>Fino alle 23:00 · venerdì, sabato e domenica fino alle 23:30 · consegne a domicilio fino alle 22:00</span></span></div>
         <div><span data-ico="tel"></span><span><b><a href="tel:+393456811577">345 681 1577</a></b><span>Telefono · venerdì, sabato e domenica ordini solo per telefono</span></span></div>
         <div><span data-ico="wa"></span><span><b><a data-wa href="#">345 681 1577</a></b><span>WhatsApp per gli ordini, dal lunedì al giovedì</span></span></div>
       </div>
@@ -844,9 +844,13 @@ document.addEventListener("click", e => {
   toast(findItem(b.dataset.add).n + " aggiunta");
 });
 let tt; function toast(t) { const el = $("[data-toast]"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1600); }
-const ps = pickupSlots();
-$("[data-giorno]").textContent = ps.giorno ? "(" + ps.giorno + ")" : "";
-$("[data-slots]").innerHTML = `<option value="">Appena possibile</option>` + ps.slots.map(s => `<option>${s}</option>`).join("");
+function fillSlots(consegna) {
+  const ps = pickupSlots(15, 30, consegna), sel = $("[data-slots]"), prev = sel.value;
+  $("[data-giorno]").textContent = ps.giorno ? "(" + ps.giorno + ")" : "";
+  sel.innerHTML = `<option value="">Appena possibile</option>` + ps.slots.map(s => `<option>${s}</option>`).join("");
+  if (ps.slots.includes(prev)) sel.value = prev;
+}
+fillSlots(false);
 // ritiro o consegna (prezzo in base alla zona del quartiere)
 let modo = "ritiro";
 const zsel = $("[data-zsel]");
@@ -865,6 +869,7 @@ function setModo(m) {
   $$("[data-modo]").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
   $("[data-dom]").hidden = m !== "consegna";
   if (m !== "consegna") Cart.consegna = null; else zsel.onchange();
+  fillSlots(m === "consegna");
   Cart.emit();
 }
 $$("[data-modo]").forEach(b => b.onclick = () => setModo(b.dataset.modo));
