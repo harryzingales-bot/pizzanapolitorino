@@ -844,8 +844,10 @@ document.addEventListener("click", e => {
   toast(findItem(b.dataset.add).n + " aggiunta");
 });
 let tt; function toast(t) { const el = $("[data-toast]"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1600); }
+let slotGiorno = "";
 function fillSlots(consegna) {
   const ps = pickupSlots(15, 30, consegna), sel = $("[data-slots]"), prev = sel.value;
+  slotGiorno = ps.giorno;
   $("[data-giorno]").textContent = ps.giorno ? "(" + ps.giorno + ")" : "";
   sel.innerHTML = `<option value="">Appena possibile</option>` + ps.slots.map(s => `<option>${s}</option>`).join("");
   if (ps.slots.includes(prev)) sel.value = prev;
@@ -896,7 +898,7 @@ Cart.on(c => {
 Cart.emit(); $$("[data-count-cart]").forEach(n => n.classList.remove("bump"));
 $("[data-send]").onclick = () => {
   if (!Cart.count()) { toast("Aggiungi almeno una pizza"); return; }
-  const o = { modo, indirizzo: $("[data-f=indirizzo]").value.trim(), nome: $("[data-f=nome]").value.trim(), orario: $("[data-f=orario]").value, note: $("[data-f=note]").value.trim(), giorno: ps.giorno };
+  const o = { modo, indirizzo: $("[data-f=indirizzo]").value.trim(), nome: $("[data-f=nome]").value.trim(), orario: $("[data-f=orario]").value, note: $("[data-f=note]").value.trim(), giorno: slotGiorno };
   if (modo === "consegna" && !o.indirizzo) { toast("Scrivi l'indirizzo per la consegna"); $("[data-f=indirizzo]").focus(); return; }
   if (modo === "consegna" && !Cart.consegna) { toast("Scegli la zona di consegna"); zsel.focus(); return; }
   const a = document.createElement("a"); a.href = waLink(Cart.message(o)); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
